@@ -1,0 +1,55 @@
+{
+  "aboutMe": {
+    "name": "Aarav Sharma",
+    "role": "MIS & Business Intelligence Analyst",
+    "company": "Nimbus Auto Components Pvt. Ltd.",
+    "city": "Pune, India",
+    "experience": "4 years in manufacturing MIS reporting and BI dashboards",
+    "skills": ["Power BI", "Advanced Excel", "SQL", "Power Query", "DAX", "Excel VBA"],
+    "bio": "I turn plant and sales data into simple dashboards that help managers decide faster."
+  },
+  "contact": {
+    "email": "aarav.sharma@example.com",
+    "phone": "+91 98XXXXXX10",
+    "website": "https://aarav-analytics.example.com",
+    "linkedin": "linkedin.com/in/aarav-sharma-example"
+  },
+  "brand": {
+    "logoUrl": "https://dummyimage.com/240x80/0f4c81/ffffff.png&text=NIMBUS",
+    "primaryColor": "#0F4C81",
+    "secondaryColor": "#F2A900",
+    "fontHeading": "Poppins",
+    "fontBody": "Inter",
+    "tagline": "Data you can act on."
+  },
+  "facts": [
+    "Nimbus Auto Components makes aluminium die-cast parts for two-wheeler and car makers.",
+    "The company has 2 plants: Chakan (Pune) and Hosur.",
+    "Our weekly MIS review happens every Monday at 10 AM with plant heads.",
+    "I automated the daily production report with Power Query and VBA, which removed manual copy-paste work."
+  ],
+  "fixedAnswers": [
+    { "whenAsked": "Who made this presentation?", "answerExactly": "This presentation was made by Aarav Sharma." },
+    { "whenAsked": "What is my email?", "answerExactly": "Your email is aarav.sharma@example.com." }
+  ],
+  "rules": [
+    "Always write in simple English",
+    "Never use the word 'leverage'",
+    "Always end with a Thank You slide with my contact details",
+    "Write money in Indian format (₹ lakh / crore)"
+  ],
+  "preferredStyle": {
+    "tone": "Professional",
+    "textAmount": "Medium",
+    "language": "English",
+    "slideCountDefault": 10,
+    "themeName": "my-brand"
+  },
+  "terms": {
+    "MIS": "Management Information System",
+    "OEE": "Overall Equipment Effectiveness",
+    "PPM": "Parts Per Million (defects)"
+  },
+  "doNotMention": ["competitor names", "Project Falcon"],
+  "certifications": ["Microsoft PL-300: Power BI Data Analyst"]
+}
