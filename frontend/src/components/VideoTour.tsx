@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 
 /**
- * "How Prezo works" — a 10-second video tour on a 360° stage.
+ * "How PPTStudio works" — a 10-second video tour on a 360° stage.
  * Ten scenes stand in a ring; over the 10 seconds the ring turns one full 360° (1 s per scene), then loops.
  * The viewer can drag (or swipe) to spin the stage all the way round at any time.
  * If VITE_TOUR_VIDEO_URL is set (an .mp4/.webm, e.g. a real screen recording), that file is shown instead.
@@ -15,8 +15,8 @@ type Mock = 'welcome' | 'signup' | 'dashboard' | 'prompt' | 'outline' | 'templat
 interface Chapter { title: string; icon: LucideIcon; tone: string; mock: Mock; captions: [string, string, string, string] }
 
 const CHAPTERS: Chapter[] = [
-  { title: 'Welcome to Prezo', icon: Sparkles, tone: 'from-brand-500 to-fuchsia-500', mock: 'welcome', captions: [
-    'Prezo is an AI presentation studio — ideas in, beautiful decks out.',
+  { title: 'Welcome to PPTStudio', icon: Sparkles, tone: 'from-brand-500 to-fuchsia-500', mock: 'welcome', captions: [
+    'PPTStudio is an AI presentation studio — ideas in, beautiful decks out.',
     'Type one sentence or upload a document, and a complete deck is ready in about a minute.',
     'Every slide stays fully editable: text, layout, charts, images and theme.',
     'In this tour you will see the whole journey — from sign-up to a finished PowerPoint.'] },
@@ -81,7 +81,7 @@ class TourBoundary extends Component<{ children: React.ReactNode }, { failed: bo
   componentDidCatch(e: unknown) { console.error('Video tour failed:', e); }
   render() {
     if (this.state.failed) {
-      return <div className="grid aspect-video w-full place-items-center rounded-2xl border border-slate-200 bg-gradient-to-br from-brand-50 to-fuchsia-50 text-sm font-semibold text-slate-500 dark:border-white/10 dark:from-brand-500/10 dark:to-fuchsia-500/10">Prezo — ideas in, beautiful decks out.</div>;
+      return <div className="grid aspect-video w-full place-items-center rounded-2xl border border-slate-200 bg-gradient-to-br from-brand-50 to-fuchsia-50 text-sm font-semibold text-slate-500 dark:border-white/10 dark:from-brand-500/10 dark:to-fuchsia-500/10">PPTStudio — ideas in, beautiful decks out.</div>;
     }
     return this.props.children;
   }
@@ -109,7 +109,7 @@ function Frame({ children, onFull, full }: { children: React.ReactNode; onFull?:
       <div className={`overflow-hidden border border-slate-200 bg-white shadow-2xl shadow-brand-900/10 dark:border-white/10 dark:bg-[#12121c] ${full ? '' : 'rounded-2xl'}`}>
         <div className="flex items-center gap-1.5 border-b border-slate-100 px-4 py-3 dark:border-white/5">
           <span className="h-3 w-3 rounded-full bg-red-400" /><span className="h-3 w-3 rounded-full bg-amber-400" /><span className="h-3 w-3 rounded-full bg-emerald-400" />
-          <span className="ml-3 truncate rounded-md bg-slate-100 px-3 py-1 text-xs text-slate-500 dark:bg-white/5">prezo.app · How it works</span>
+          <span className="ml-3 truncate rounded-md bg-slate-100 px-3 py-1 text-xs text-slate-500 dark:bg-white/5">pptstudio.app · How it works</span>
           <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-brand-600 to-fuchsia-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white"><Rotate3d size={11} />360° tour</span>
           {onFull && <button onClick={onFull} className="ml-1 rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-white/10 dark:hover:text-white" aria-label={full ? 'Exit full screen' : 'Full screen'}>{full ? <Minimize2 size={15} /> : <Maximize2 size={15} />}</button>}
         </div>
@@ -215,7 +215,7 @@ function Tour() {
                   <span className="absolute inset-0 animate-ping rounded-full bg-white/60" />
                   <Play size={34} className="relative ml-1" fill="currentColor" />
                 </span>
-                <span className="rounded-full bg-black/60 px-3 py-1 text-sm font-semibold text-white backdrop-blur">Watch: how Prezo works · 10 sec</span>
+                <span className="rounded-full bg-black/60 px-3 py-1 text-sm font-semibold text-white backdrop-blur">Watch: how PPTStudio works · 10 sec</span>
               </span>
             </button>
           )}

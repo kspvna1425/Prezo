@@ -43,7 +43,7 @@ async function unsplash(q: string, n: number): Promise<ImageResult[]> {
 async function openverse(q: string, n: number): Promise<ImageResult[]> {
   if (!config.images.openverse) return [];
   const res = await fetch(`https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&page_size=${Math.min(n, 20)}&aspect_ratio=wide&mature=false`, {
-    headers: { 'User-Agent': 'Prezo/1.0 (presentation maker)' }, signal: AbortSignal.timeout(10_000),
+    headers: { 'User-Agent': 'PPTStudio/1.0 (presentation maker)' }, signal: AbortSignal.timeout(10_000),
   });
   if (!res.ok) throw new Error(`Openverse HTTP ${res.status}`);
   const j = (await res.json()) as { results?: any[] };

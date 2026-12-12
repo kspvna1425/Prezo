@@ -137,7 +137,7 @@ function ProviderCard({ p, health, suggested, onSaved }: { p: ProviderCfg; healt
           <div><label className="label" htmlFor={`${p.id}-rpm`}>Per minute</label>
             <input id={`${p.id}-rpm`} className="input" type="number" min={1} placeholder="No cap" value={rpm} onChange={(e) => setRpm(e.target.value)} /></div>
         </div>
-        <p className="-mt-1 text-xs text-slate-500">Requests Prezo may send to this provider. Match your plan with the provider (e.g. free-tier limits).</p>
+        <p className="-mt-1 text-xs text-slate-500">Requests PPTStudio may send to this provider. Match your plan with the provider (e.g. free-tier limits).</p>
         <button type="button" className="inline-flex items-center gap-1 text-xs text-slate-500" onClick={() => setAdvanced(!advanced)}><ChevronDown size={12} className={advanced ? 'rotate-180' : ''} />Advanced</button>
         {advanced && (
           <div><label className="label" htmlFor={`${p.id}-url`}>Base URL (proxies only)</label>

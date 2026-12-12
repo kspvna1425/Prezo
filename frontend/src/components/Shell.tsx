@@ -13,8 +13,8 @@ import { TopProgress } from './SiteLoader';
 export function Logo({ className = '' }: { className?: string }) {
   return (
     <div className={`flex items-center gap-2 font-bold ${className}`}>
-      <img src="/logo-96.png" alt="" width={34} height={34} className="h-[34px] w-[34px] shrink-0 rounded-[9px] object-contain shadow-sm" />
-      <span className="text-lg tracking-tight">Prezo</span>
+      <img src="/logo-96.png" alt="" width={34} height={34} className="h-[34px] w-[34px] shrink-0 object-contain" />
+      <span className="text-lg tracking-tight">PPTStudio</span>
     </div>
   );
 }

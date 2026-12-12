@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 
 /*
- * The Prezo loading screen (#sp-splash in index.html) shows instantly and its percentage follows real progress:
+ * The PPTStudio loading screen (#sp-splash in index.html) shows instantly and its percentage follows real progress:
  * files downloaded, the app starting, fonts ready, and the first page drawn. It stays up while a top-level page
  * is still downloading (<SplashHold /> is the Suspense fallback) and fades out once the page is on screen.
  * Later page changes show a thin progress bar along the top instead.
@@ -70,7 +70,7 @@ export function TopProgress() {
         <div className="h-full bg-gradient-to-r from-violet-600 via-pink-500 to-amber-400 shadow-[0_0_10px_rgba(217,70,239,.6)] transition-[width] duration-200" style={{ width: `${w}%` }} />
       </div>
       <div className="flex min-h-[50vh] items-center justify-center">
-        <img src="/logo-96.png" alt="" width={48} height={48} className="h-12 w-12 animate-pulse rounded-xl object-contain shadow-lg" />
+        <img src="/logo-96.png" alt="" width={48} height={48} className="h-12 w-12 animate-pulse object-contain" />
       </div>
     </>
   );

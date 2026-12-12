@@ -1,4 +1,4 @@
-# Deploying Prezo
+# Deploying PPTStudio
 
 ```
 slidegenie/
@@ -16,7 +16,7 @@ Order: **MongoDB Atlas → GitHub → Render (backend) → Vercel (frontend) →
 ```
 git init
 git add .
-git commit -m "Prezo"
+git commit -m "PPTStudio"
 git branch -M main
 git remote add origin https://github.com/<you>/prezo.git
 git push -u origin main
@@ -66,3 +66,5 @@ Save → Render redeploys. Open the Vercel site → sign in at your private admi
 - Why not the backend on Vercel: 4.5 MB request limit (PowerPoint uploads are up to 40 MB), long AI generations are cut off,
   and the in-memory format cache is not kept between calls.
 - "Request blocked for your security" on the live site → `CLIENT_ORIGIN` does not exactly match the Vercel address.
+- Chatbot gives only short ready-made answers → `CHATBOT_API_KEY` on Render is missing or invalid (test it: `https://<api>.onrender.com/api/chatbot/status` must show `{"ai":true}`, and Render logs show `Chatbot: Groq answered 401` for a bad key). Never put a key into `*_BASE_URL`.
+- Chatbot says "Cannot reach the server" → `VITE_API_URL` is not set on Vercel (redeploy after setting it), or `CLIENT_ORIGIN` on Render does not match the Vercel address (Render logs show `CORS: blocked "..."`).

@@ -19,7 +19,8 @@ export function signToken(u: Pick<User, 'id' | 'email' | 'role' | 'tokenVersion'
 export const SESSION_COOKIE = 'sg_session';
 /** The web app sends this header on every request. Cross-site forms cannot, so it doubles as CSRF protection. */
 export const BROWSER_HEADER = 'x-requested-with';
-export const isBrowserApp = (req: Request) => req.get(BROWSER_HEADER) === 'Prezo';
+/** 'PPTStudio' (current app); 'Prezo' still accepted so tabs opened before the rename keep working. */
+export const isBrowserApp = (req: Request) => ['PPTStudio', 'Prezo'].includes(req.get(BROWSER_HEADER) ?? '');
 
 function cookieOpts(req: Request) {
   // HTTPS (directly or behind Render/Vercel's proxy): Secure + SameSite=None so a separate frontend domain works.

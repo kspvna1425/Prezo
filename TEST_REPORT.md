@@ -1,4 +1,4 @@
-# Prezo — test report
+# PPTStudio — test report
 
 Run on 2026-12-05 in a sandbox **without internet access to the AI APIs**, so the AI calls used the built-in offline mock provider (`AI_MOCK=true`). The fallback chain was tested separately against local stub servers.
 

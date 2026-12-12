@@ -6,7 +6,7 @@ import { api, errMsg } from '../lib/api';
 
 interface Msg { role: 'user' | 'assistant'; content: string }
 
-const GREETING: Msg = { role: 'assistant', content: 'Hi! I’m **Pilot** 👋 Ask me anything about Prezo — templates, plans, downloads or your account. (English, Hindi ya Hinglish — jaise aap chahein.)' };
+const GREETING: Msg = { role: 'assistant', content: 'Hi! I’m **Pilot** 👋 Ask me anything about PPTStudio — templates, plans, downloads or your account. (English, Hindi ya Hinglish — jaise aap chahein.)' };
 const QUICK = ['How does it work?', 'Kitne templates hain?', 'What plans are there?', 'I forgot my password', 'Can I download PowerPoint?'];
 const KEY = 'sg-chat';
 
@@ -70,13 +70,13 @@ export default function ChatWidget() {
         {open && (
           <motion.div initial={{ opacity: 0, y: 20, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20, scale: 0.96 }} transition={{ type: 'spring', damping: 26, stiffness: 320 }}
             className="fixed bottom-24 right-4 z-[60] flex h-[min(600px,calc(100vh-8rem))] w-[calc(100vw-2rem)] max-w-[390px] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_30px_80px_-20px_rgba(76,29,149,.45)] dark:border-white/10 dark:bg-[#12111d] sm:right-6"
-            role="dialog" aria-label="Prezo assistant">
+            role="dialog" aria-label="PPTStudio assistant">
             <div className="relative overflow-hidden bg-gradient-to-br from-brand-700 via-brand-600 to-fuchsia-600 px-4 py-3.5 text-white">
               <div className="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full bg-white/15 blur-2xl" />
               <div className="relative flex items-center gap-3">
                 <span className="grid h-10 w-10 place-items-center rounded-2xl bg-white/20 ring-1 ring-white/30"><Bot size={20} /></span>
                 <div className="flex-1 leading-tight">
-                  <div className="font-bold">Pilot · Prezo assistant</div>
+                  <div className="font-bold">Pilot · PPTStudio assistant</div>
                   <div className="flex items-center gap-1.5 text-xs text-white/80"><span className="h-2 w-2 rounded-full bg-emerald-400" />Online · replies instantly</div>
                 </div>
                 <button className="rounded-lg p-1.5 hover:bg-white/15" title="New chat" aria-label="New chat" onClick={() => setMsgs([GREETING])}><RotateCcw size={16} /></button>

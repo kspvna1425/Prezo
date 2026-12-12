@@ -291,7 +291,7 @@ export async function sendPlanRequestReceivedEmail(u: { name: string; email: str
   const html = clientHtml('We got your plan request', `<p>Hi ${esc(u.name)},</p>
     <p>Thanks! We received your request for the <b>${esc(u.plan)}</b> plan (${esc(u.price)}).</p>
     <p>Our team will contact you soon by email or phone to help you pay and switch the plan on. You'll get another email the moment it is active.</p>
-    <p>Questions? Just reply to this email.</p>`, { label: 'Open Prezo', url: loginUrl() });
+    <p>Questions? Just reply to this email.</p>`, { label: 'Open PPTStudio', url: loginUrl() });
   const text = [`Hi ${u.name},`, '', `We received your request for the ${u.plan} plan (${u.price}).`, 'Our team will contact you soon to help you pay and switch it on. You will get another email when it is active.'].join(NL);
   return deliver('Plan request email', { from: { name: oneLine(b.fromName), address: b.fromEmail }, to: u.email,
     replyTo: b.adminNotifyEmail || b.fromEmail, subject: oneLine(`We got your ${u.plan} plan request`), text, html }, true);

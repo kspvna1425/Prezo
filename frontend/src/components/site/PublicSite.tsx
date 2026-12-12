@@ -68,7 +68,7 @@ function SiteNav() {
           className={`mx-auto flex max-w-7xl items-center gap-3 rounded-full px-3 py-2 transition duration-300 sm:px-4 ${scrolled
             ? 'border border-white/70 bg-white/80 shadow-[0_10px_40px_-20px_rgba(46,29,102,.35)] backdrop-blur-xl dark:border-white/10 dark:bg-[#12111c]/80'
             : 'border border-transparent'}`}>
-          <Link to="/" aria-label="Prezo home" className="shrink-0"><Logo /></Link>
+          <Link to="/" aria-label="PPTStudio home" className="shrink-0"><Logo /></Link>
           <div className="ml-4 hidden items-center gap-0.5 lg:flex">
             {NAV_LINKS.map((n) => (
               <NavLink key={n.to} to={n.to}
@@ -234,7 +234,7 @@ function SiteFooter() {
           </div>
         </div>
         <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-900/10 py-6 pb-24 text-sm text-slate-500 dark:border-white/10 sm:flex-row sm:pb-6">
-          <span>© {new Date().getFullYear()} Prezo. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} PPTStudio. All rights reserved.</span>
           <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="rounded-full border border-slate-900/10 px-3 py-1 transition hover:bg-white dark:border-white/10 dark:hover:bg-white/5">Back to top ↑</button>
         </div>
       </div>

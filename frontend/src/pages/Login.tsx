@@ -30,7 +30,7 @@ export function AuthBackdrop({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Right-hand panel on large screens: a peek at what people make with Prezo. */
+/** Right-hand panel on large screens: a peek at what people make with PPTStudio. */
 function AuthShowcase() {
   const cards = [
     { t: 'Quarterly review', c: 'from-indigo-500 to-sky-400', r: '-rotate-6', p: 'left-[6%] top-[14%]' },
@@ -57,7 +57,7 @@ function AuthShowcase() {
       ))}
       <div className="absolute inset-x-10 bottom-10 text-white">
         <p className="accent-serif text-3xl leading-snug">“I typed one line and had a deck I was proud to present.”</p>
-        <p className="mt-3 text-sm text-white/70">Join thousands of students, teachers and teams who make their slides with Prezo.</p>
+        <p className="mt-3 text-sm text-white/70">Join thousands of students, teachers and teams who make their slides with PPTStudio.</p>
       </div>
     </aside>
   );
@@ -159,7 +159,7 @@ export function LoginForm({ onSwitch, onDone, onHelp, onForgot }: { onSwitch?: (
         </div>
       </div>
       <p className="mt-4 text-center text-sm text-slate-500">
-        New to Prezo?{' '}
+        New to PPTStudio?{' '}
         {onSwitch
           ? <button type="button" onClick={onSwitch} className="font-semibold text-brand-600 hover:underline">Create a free account</button>
           : <Link to="/signup" className="font-semibold text-brand-600 hover:underline">Create a free account</Link>}

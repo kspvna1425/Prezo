@@ -62,7 +62,7 @@ export async function extractFromUrl(raw: string) {
   let res: Response;
   try {
     res = await fetch(u, {
-      headers: { 'User-Agent': 'Mozilla/5.0 (Prezo article importer)', Accept: 'text/html,application/xhtml+xml' },
+      headers: { 'User-Agent': 'Mozilla/5.0 (PPTStudio article importer)', Accept: 'text/html,application/xhtml+xml' },
       signal: AbortSignal.timeout(20_000),
       redirect: 'follow',
     });

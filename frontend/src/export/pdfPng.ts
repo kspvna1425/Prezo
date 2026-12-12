@@ -16,7 +16,7 @@ export async function exportPdf(deck: ExportDeck, onProgress?: (n: number, total
       if (i > 0) pdf.addPage([1280, 720], 'landscape');
       pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 1280, 720, undefined, 'FAST');
     }
-    pdf.setProperties({ title: deck.title, creator: 'Prezo' });
+    pdf.setProperties({ title: deck.title, creator: 'PPTStudio' });
     const blob = pdf.output('blob');
     saveBlob(blob, `${safeFileName(deck.title)}.pdf`);
     return blob;

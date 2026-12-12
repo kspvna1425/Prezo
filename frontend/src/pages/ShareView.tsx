@@ -33,7 +33,7 @@ export default function ShareView() {
         {deck.slides.map((s, i) => (
           <div key={s.id} className="overflow-hidden rounded-xl shadow-xl"><ScaledSlide width={w} slide={s} themeId={deck.themeId} brand={deck.brand} pageNumber={i + 1} /></div>
         ))}
-        <a href="/" className="mb-6 mt-2 flex items-center gap-1 text-sm text-slate-500 hover:text-brand-600"><img src="/logo-64.png" alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />Made with Prezo</a>
+        <a href="/" className="mb-6 mt-2 flex items-center gap-1 text-sm text-slate-500 hover:text-brand-600"><img src="/logo-64.png" alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />Made with PPTStudio</a>
       </main>
     </div>
   );

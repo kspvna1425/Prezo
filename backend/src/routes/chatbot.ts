@@ -1,5 +1,5 @@
 /**
- * Website chatbot: answers visitors' questions about Prezo using Groq (CHATBOT_API_KEY, else GROQ_API_KEY, else the Groq key from Admin → AI Providers; model CHATBOT_MODEL).
+ * Website chatbot: answers visitors' questions about PPTStudio using Groq (CHATBOT_API_KEY, else GROQ_API_KEY, else the Groq key from Admin → AI Providers; model CHATBOT_MODEL).
  * Public (no sign-in), rate-limited, and the key never leaves the server. Without a key it falls back to
  * short built-in answers so the widget still helps.
  */
@@ -22,13 +22,13 @@ const site = () => config.publicAppUrl.replace(/\/+$/, '');
 function knowledge() {
   const cats = [...new Set(TEMPLATES.map((t) => t.category))];
   const plans = planList().map((p) => `- ${p.label} (${planPriceLabel(p)}): ${p.decks} AI presentations ${p.period === 'trial' ? `in the ${p.days}-day free trial` : `for ${p.term}`} (up to ${p.maxSlides} slides each) — ${p.description}`).join('\n');
-  return `WEBSITE: Prezo — an AI presentation maker (${site()}).
+  return `WEBSITE: PPTStudio — an AI presentation maker (${site()}).
 WHAT IT DOES:
 - Create a full presentation with AI from a topic/prompt, pasted text, an uploaded file (PDF, Word .docx, PowerPoint .pptx, .txt, .md) or a web page link.
 - Steps: describe the deck → AI analyses the content → editable outline → slides are generated live.
 - ${TEMPLATES.length} templates in ${cats.length} categories (${cats.join(', ')}), 10 per category. Each has its own layouts, fonts and colours.
 - "My Formats": save any of your presentations as a format (My Presentations → ⋮ → Save as format) and create new decks in the same structure and style. Admins can share formats with all clients.
-- Upload your OWN PowerPoint format: click "Upload your format (.pptx)" — on the Create page (below the Template list), on the Dashboard or on the Templates page — and choose a .pptx or .potx file (up to 40 MB). Prezo copies its colours, fonts, background and slide order; new AI presentations then follow that layout. It appears under Templates → My Formats. (Background pictures and logos inside the file are not copied.)
+- Upload your OWN PowerPoint format: click "Upload your format (.pptx)" — on the Create page (below the Template list), on the Dashboard or on the Templates page — and choose a .pptx or .potx file (up to 40 MB). PPTStudio copies its colours, fonts, background and slide order; new AI presentations then follow that layout. It appears under Templates → My Formats. (Background pictures and logos inside the file are not copied.)
 - Editor: edit text directly on slides, change layouts and themes, AI actions per slide (rewrite, shorten, expand, make visual, translate, fix grammar), chat with AI to edit the deck, add images, charts, tables, timelines.
 - Export: in the editor use the Download button, or in My Presentations use ⋮ → Download .pptx / Download PDF. Formats: PowerPoint (.pptx), PDF or PNG images. Present full-screen with a presenter view. Share a read-only link.
 - My Presentations: open/edit, rename, duplicate, download, present, delete.
@@ -43,8 +43,8 @@ ${config.contactAdminEmail ? `- Contact email: ${config.contactAdminEmail}` : ''
 - Built by co-founders Vikas / Kapil (GrowPilot.ai). Location: Pune, India.`;
 }
 
-const SYSTEM = () => `You are "Pilot", the friendly assistant on the Prezo website.
-Answer ONLY questions about Prezo and making presentations, using the facts below. If something is not covered, say you are not sure and suggest the Contact page. Never invent prices, features or numbers. Never ask for or reveal passwords or API keys.
+const SYSTEM = () => `You are "Pilot", the friendly assistant on the PPTStudio website.
+Answer ONLY questions about PPTStudio and making presentations, using the facts below. If something is not covered, say you are not sure and suggest the Contact page. Never invent prices, features or numbers. Never ask for or reveal passwords or API keys.
 Reply in the user's language AND script: English → English; Hindi in Devanagari → Hindi in Devanagari; Hindi/Hinglish written in Latin letters (e.g. "kitne templates hain") → reply in Hinglish using Latin letters, never Devanagari. Do not describe button positions or screens that are not in the facts. Keep answers short: 1–4 sentences or a few bullets, plain text with simple markdown (bold, bullets, links). Give a link when it helps.
 
 ${knowledge()}`;
@@ -64,7 +64,7 @@ function offlineAnswer(q: string) {
   if (has('template', 'format', 'design', 'theme')) return `There are ${TEMPLATES.length} templates (10 in every category) and you can save your own decks as **My Formats** to reuse them.`;
   if (has('pptx', 'powerpoint', 'pdf', 'download', 'export')) return 'Open a presentation and use **Download** to get PowerPoint (.pptx), PDF or PNG files.';
   if (has('delete', 'edit', 'rename')) return 'In **My Presentations** hover a deck for **Edit** and **Delete**, or use the ⋮ menu for rename, duplicate and download.';
-  return `Prezo creates presentations with AI from a topic, text, a file or a link. Ask me about templates, plans, exporting, or your account — or write to us on the [Contact page](${site()}/contact).`;
+  return `PPTStudio creates presentations with AI from a topic, text, a file or a link. Ask me about templates, plans, exporting, or your account — or write to us on the [Contact page](${site()}/contact).`;
 }
 
 /** Groq keys to try, in order: CHATBOT_API_KEY → GROQ_API_KEY → the Groq key saved in Admin → AI Providers. */

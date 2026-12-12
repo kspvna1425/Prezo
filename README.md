@@ -1,4 +1,4 @@
-# ✨ Prezo — private AI presentation platform
+# ✨ PPTStudio — private AI presentation platform
 
 Anyone can **sign up** on the landing page (or be created by an administrator), describe a presentation in one sentence, pick a
 format (or let the AI choose) and get a designed, editable deck in seconds — then keep chatting with the AI to change
@@ -27,7 +27,7 @@ Admins sign in separately at `/Pilot_Slide@SuperAdmin.ai` and manage **users, pl
 
 ## 1. Install (Windows)
 
-Node.js **22.19 or newer** (<https://nodejs.org>, LTS installer). Open PowerShell in the `slidegenie` folder:
+Node.js **20 or newer** (<https://nodejs.org>, LTS installer). Open PowerShell in the `slidegenie` folder:
 
 ```powershell
 npm install

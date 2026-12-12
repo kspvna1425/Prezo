@@ -102,7 +102,7 @@ paymentsRouter.post('/help/draft', helpLimiter, ah(async (req, res) => {
       task: 'chat', userId: me.id, useProfile: false, maxTokens: 500, temperature: 0.4,
       schema: z.object({ subject: z.string().min(5).max(150), message: z.string().min(40).max(1800) }),
       prompt: [
-        'Write a short, polite email from a customer to the support admin of Prezo (an AI presentation website) about a plan payment that did not work.',
+        'Write a short, polite email from a customer to the support admin of PPTStudio (an AI presentation website) about a plan payment that did not work.',
         'Reply as JSON: {"subject": "...", "message": "..."}. Plain text only, no markdown. Write in simple English, first person, 80 to 150 words.',
         'Explain the problem clearly using ONLY these facts, ask the admin to help activate the plan or share another way to pay, and sign with the customer name.',
         'Do not invent facts, phone numbers, bank details or amounts.',

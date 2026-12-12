@@ -37,7 +37,7 @@ export interface Plan {
  * The ids stay the same as before so existing accounts keep working.
  */
 export const PLANS: Record<PlanId, Plan> = {
-  free: { id: 'free', label: 'Free Trial', description: 'Try Prezo free for 10 days', price: 0, decks: 3, period: 'trial', days: 10, term: '10 days', maxSlides: 10,
+  free: { id: 'free', label: 'Free Trial', description: 'Try PPTStudio free for 10 days', price: 0, decks: 3, period: 'trial', days: 10, term: '10 days', maxSlides: 10,
     perks: ['Up to 10 slides per presentation', '10 basic templates', 'PowerPoint & PDF export'], dailyAiRequests: null },
   go: { id: 'go', label: 'Go', description: 'For students and occasional presenters', price: 99, decks: 30, period: 'term', days: 30, term: '1 month', maxSlides: 15,
     perks: ['Up to 15 slides per presentation', 'Premium templates', 'PowerPoint, PDF & PNG export', 'Share links & present mode'], dailyAiRequests: null },

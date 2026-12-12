@@ -32,7 +32,7 @@ function makeOpenAICompat(name: 'groq' | 'openrouter', label: string): Provider 
       };
       if (name === 'openrouter') {
         headers['HTTP-Referer'] = config.publicAppUrl;
-        headers['X-Title'] = 'Prezo';
+        headers['X-Title'] = 'PPTStudio';
       }
       let res: Response;
       try {

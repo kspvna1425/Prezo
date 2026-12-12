@@ -20,7 +20,7 @@ export default function Analytics() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end gap-3">
-        <div><h1 className="page-title">Usage Analytics</h1><p className="page-sub">Who is using Prezo and which AI providers are doing the work.</p></div>
+        <div><h1 className="page-title">Usage Analytics</h1><p className="page-sub">Who is using PPTStudio and which AI providers are doing the work.</p></div>
         <div className="ml-auto flex gap-1">
           {[7, 14, 30, 90].map((d) => <button key={d} className={`tab ${days === d ? 'tab-active' : ''}`} onClick={() => setDays(d)}>{d} days</button>)}
         </div>

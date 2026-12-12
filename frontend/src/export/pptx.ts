@@ -216,7 +216,7 @@ export async function exportPptx(deck: ExportDeck) {
   const pptx = new PptxGenJS();
   pptx.layout = 'LAYOUT_WIDE';
   pptx.title = deck.title;
-  pptx.author = 'Prezo';
+  pptx.author = 'PPTStudio';
   const t = getTheme(deck.themeId, deck.brand);
   const imgs = await inlineImages(deck);
 

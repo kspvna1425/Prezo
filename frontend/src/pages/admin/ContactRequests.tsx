@@ -127,7 +127,7 @@ export default function ContactRequests({ onChange }: { onChange?: () => void })
                 {r.userId
                   ? <Link to={`/admin/users/${r.userId}`} className="btn-outline !py-1.5"><KeyRound size={14} />Open user · reset password</Link>
                   : <Link to={newAccountLink(r)} className="btn-outline !py-1.5"><UserCog size={14} />Create account &amp; email details</Link>}
-                <a href={`mailto:${r.email}?subject=${encodeURIComponent(r.subject ? `Re: ${r.subject}` : 'Your Prezo account')}`} className="btn-ghost !py-1.5"><Mail size={14} />Open in mail app</a>
+                <a href={`mailto:${r.email}?subject=${encodeURIComponent(r.subject ? `Re: ${r.subject}` : 'Your PPTStudio account')}`} className="btn-ghost !py-1.5"><Mail size={14} />Open in mail app</a>
                 {r.status === 'open'
                   ? <button className="btn-ghost !py-1.5" onClick={() => setReq(r, 'resolved')}><CheckCircle2 size={14} />{r.source === 'signup' ? 'Mark as seen' : 'Mark resolved'}</button>
                   : <button className="btn-ghost !py-1.5" onClick={() => setReq(r, 'open')}><RotateCcw size={14} />Re-open</button>}

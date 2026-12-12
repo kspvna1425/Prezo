@@ -3,7 +3,7 @@ import type { Slide } from '@shared';
 /**
  * A finished, professional business presentation used as the showcase on the home page
  * (studio preview, the auto-playing deck and the feature pictures). It is drawn with the real slide renderer,
- * so it looks exactly like a deck made in Prezo. The company and people are made up.
+ * so it looks exactly like a deck made in PPTStudio. The company and people are made up.
  */
 type Draft = Omit<Slide, 'id' | 'speakerNotes' | 'blocks'> & { blocks?: Slide['blocks'] };
 const s = (x: Draft, i: number): Slide => ({ id: `biz-${i}`, speakerNotes: '', blocks: [], ...x });

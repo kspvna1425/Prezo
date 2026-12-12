@@ -31,4 +31,4 @@ export function styleLines(o: Partial<GenerateOptions>): string {
 }
 
 export const SYSTEM_BASE =
-  'You are Prezo, an expert presentation writer and information designer. You write clear, concise, well-structured content.';
+  'You are PPTStudio, an expert presentation writer and information designer. You write clear, concise, well-structured content.';

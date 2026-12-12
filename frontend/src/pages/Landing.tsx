@@ -133,7 +133,7 @@ function Hero({ tpls }: { tpls: Tpl[] | null }) {
           Presentations that<br className="hidden sm:block" /> <span className="accent-serif ink-grad">design themselves</span>
         </motion.h1>
         <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.12 }} className="mx-auto mt-6 max-w-2xl text-lg text-slate-600 dark:text-slate-300 sm:text-xl">
-          Tell Prezo what your talk is about. In about a minute you get a complete, good-looking deck that you can change however you like, just like a designer would.
+          Tell PPTStudio what your talk is about. In about a minute you get a complete, good-looking deck that you can change however you like, just like a designer would.
         </motion.p>
       </div>
 
@@ -196,7 +196,7 @@ const AI_ASKS = ['Make slide 2 shorter', 'Add a chart for our growth', 'Switch t
 
 /**
  * A small working copy of the editor on the home page: click a colour theme or a slide and the preview changes,
- * so visitors can feel what designing with Prezo is like before they sign up.
+ * so visitors can feel what designing with PPTStudio is like before they sign up.
  */
 function StudioMockup() {
   const slides = STUDIO_SLIDES;
@@ -306,7 +306,7 @@ function UseCaseMarquee() {
   const items = ['Pitch decks', 'Lesson plans', 'Sales reviews', 'Project reports', 'Webinars', 'Portfolios', 'Thesis defences', 'Team updates', 'Product launches', 'Workshops', 'Client proposals', 'Seminar slides'];
   return (
     <div className="relative mx-auto mt-6 max-w-7xl overflow-hidden px-4 py-6 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
-      <p className="mb-4 text-center text-sm font-medium text-slate-500">People use Prezo for</p>
+      <p className="mb-4 text-center text-sm font-medium text-slate-500">People use PPTStudio for</p>
       <div className="marquee flex w-max gap-3">
         {[...items, ...items].map((t, i) => (
           <span key={i} className="whitespace-nowrap rounded-full border border-slate-900/10 bg-white/60 px-4 py-2 text-[15px] font-semibold text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">{t}</span>
@@ -352,11 +352,11 @@ function HowItWorks() {
 function Features({ tpls }: { tpls: Tpl[] | null }) {
   return (
     <section id="features" className="scroll-mt-24 px-4 py-24 sm:px-6">
-      <SectionHead eyebrow="Features" title={<>Everything a designer does, <span className="accent-serif ink-grad">without the wait</span></>} sub="Prezo writes, lays out and styles your slides, and you stay in charge of every detail." />
+      <SectionHead eyebrow="Features" title={<>Everything a designer does, <span className="accent-serif ink-grad">without the wait</span></>} sub="PPTStudio writes, lays out and styles your slides, and you stay in charge of every detail." />
       <div className="mx-auto mt-16 max-w-7xl space-y-6">
         <FeatureRow
           eyebrow="Write" title="It writes the first draft for you"
-          text="Prezo plans the story first, shows you the outline to approve, then writes every slide with headings, key points, tables, charts and speaker notes. In English, Hindi, Hinglish and 10 more languages."
+          text="PPTStudio plans the story first, shows you the outline to approve, then writes every slide with headings, key points, tables, charts and speaker notes. In English, Hindi, Hinglish and 10 more languages."
           points={['Outline you can change before anything is built', 'Speaker notes for every slide', 'Turns long documents into short, clear slides']}
           visual={<OutlineVisual />}
         />

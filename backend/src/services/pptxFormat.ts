@@ -1,8 +1,8 @@
 /**
- * Reads an uploaded PowerPoint (.pptx / .potx) and turns it into a Prezo format:
+ * Reads an uploaded PowerPoint (.pptx / .potx) and turns it into a PPTStudio format:
  *  - the look: theme colours (accent 1/2, text, background) and the heading / body fonts → a brand snapshot
  *    rendered by the "My Brand" theme;
- *  - the structure: every slide mapped to the closest Prezo layout, with its own text kept as the example.
+ *  - the structure: every slide mapped to the closest PPTStudio layout, with its own text kept as the example.
  * Plain regex reading of the Office XML (no external service, nothing executed from the file).
  */
 import JSZip from 'jszip';

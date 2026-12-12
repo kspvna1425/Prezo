@@ -55,7 +55,7 @@ export async function buyPlan(planId: string): Promise<PayResult> {
       const done = (v: Omit<PayResult, 'planId' | 'orderId'>) => { if (!settled) { settled = true; resolve({ planId, orderId: o.orderId, ...v }); } };
       const rzp = new window.Razorpay!({
         key: o.keyId, order_id: o.orderId, amount: o.amount, currency: o.currency,
-        name: 'Prezo', description: `${o.plan.label} plan · ${o.plan.term}`,
+        name: 'PPTStudio', description: `${o.plan.label} plan · ${o.plan.term}`,
         prefill: o.prefill, notes: { planId }, theme: { color: '#6a46e0' },
         handler: async (r: RzpResponse) => {
           const t = toast.loading('Confirming your payment…');

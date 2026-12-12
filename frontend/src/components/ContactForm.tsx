@@ -7,7 +7,7 @@ import { FieldError, MobileField } from './MobileField';
 import { Spinner } from './ui';
 import { EmailCodeBox, useContactCode } from './EmailCodeStep';
 
-export const SUBJECTS = ['A question about Prezo', 'Upgrading my plan', 'Billing and payment', 'Something is not working', 'An idea for a new feature', 'Something else'];
+export const SUBJECTS = ['A question about PPTStudio', 'Upgrading my plan', 'Billing and payment', 'Something is not working', 'An idea for a new feature', 'Something else'];
 const EMPTY_FORM = { name: '', email: '', dial: '+91', mobile: '', subject: SUBJECTS[0], message: '' };
 type Field = 'name' | 'email' | 'mobile' | 'message';
 

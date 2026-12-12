@@ -15,7 +15,7 @@ export const getToken = () => { try { return sessionStorage.getItem('sg-token') 
 
 /** Headers for every API call: marks the request as coming from this app (the server's CSRF check). */
 export function authHeaders(json = true): Record<string, string> {
-  const h: Record<string, string> = { 'X-Requested-With': 'Prezo' };
+  const h: Record<string, string> = { 'X-Requested-With': 'PPTStudio' };
   if (json) h['Content-Type'] = 'application/json';
   const t = getToken();
   if (t) h.Authorization = `Bearer ${t}`;
@@ -38,7 +38,10 @@ export async function confirmSession(token: string) {
 }
 
 async function handle<T>(res: Response): Promise<T> {
-  if (res.ok) return (await res.json()) as T;
+  if (res.ok) {
+    // a web page instead of JSON means the request never reached the API (e.g. VITE_API_URL not set on Vercel)
+    try { return (await res.json()) as T; } catch { throw new ApiError('The website could not reach the server (API address not configured).', res.status); }
+  }
   let body: { error?: string; details?: unknown } = {};
   try { body = await res.json(); } catch { /* not json */ }
   // session over: send the person to the right login (public pages never redirect)

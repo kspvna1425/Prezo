@@ -47,16 +47,16 @@ export function HowVideo() {
         {/* window bar */}
         <div className="flex items-center gap-2 border-b border-white/10 bg-slate-900 px-4 py-2.5">
           <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" /><span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" /><span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-          <span className="ml-3 truncate text-xs font-medium text-white/60">How Prezo works</span>
+          <span className="ml-3 truncate text-xs font-medium text-white/60">How PPTStudio works</span>
         </div>
         {failed ? (
-          <div className="grid aspect-video flex-1 place-items-center bg-gradient-to-br from-brand-50 to-fuchsia-50 text-sm font-semibold text-slate-500">Prezo: ideas in, beautiful decks out.</div>
+          <div className="grid aspect-video flex-1 place-items-center bg-gradient-to-br from-brand-50 to-fuchsia-50 text-sm font-semibold text-slate-500">PPTStudio: ideas in, beautiful decks out.</div>
         ) : (
           <div className="relative aspect-video flex-1 cursor-pointer lg:aspect-auto" onClick={toggle}>
             <video ref={vid} src={SRC} className="absolute inset-0 block h-full w-full bg-black object-cover" muted={muted} loop playsInline preload="metadata"
               onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)}
               onTimeUpdate={(e) => { const v = e.currentTarget; setProgress(v.duration ? v.currentTime / v.duration : 0); }}
-              aria-label="Video: how Prezo works" />
+              aria-label="Video: how PPTStudio works" />
             {!playing && (
               <span className="absolute inset-0 grid place-items-center bg-black/25">
                 <span className="grid h-16 w-16 place-items-center rounded-full bg-white text-brand-600 shadow-2xl transition group-hover:scale-105"><Play size={26} className="ml-1 fill-current" /></span>

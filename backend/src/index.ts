@@ -48,7 +48,11 @@ async function main() {
   const app = express();
   app.set('trust proxy', 1);
   app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' }, contentSecurityPolicy: false }));
-  app.use(cors({ origin: (origin, cb) => cb(null, !origin || config.clientOrigin.includes(origin) || config.clientOrigin.includes('*')), credentials: true }));
+  app.use(cors({ origin: (origin, cb) => {
+    const ok = !origin || config.clientOrigin.includes(origin.replace(/\/+$/, '')) || config.clientOrigin.includes('*');
+    if (!ok) logger.warn(`CORS: blocked "${origin}". Add it to CLIENT_ORIGIN (comma separated, no trailing slash) if this is your website.`);
+    cb(null, ok);
+  }, credentials: true }));
   // the raw body is kept only for the Razorpay webhook, whose signature is computed over the exact bytes
   app.use(express.json({ limit: '25mb', verify: (req, _res, buf) => { if ((req as { url?: string }).url?.startsWith('/api/payments/webhook')) (req as unknown as { rawBody: Buffer }).rawBody = Buffer.from(buf); } }));
   app.use(morgan(config.nodeEnv === 'production' ? 'tiny' : 'dev', { skip: (req) => req.url === '/api/health' }));
@@ -93,7 +97,7 @@ async function main() {
   });
 
   app.listen(config.port, () => {
-    logger.info(`Prezo API on http://localhost:${config.port}`);
+    logger.info(`PPTStudio API on http://localhost:${config.port}`);
     const ps = providerStatus();
     logger.info(`AI providers: ${ps.map((p) => `${p.label}=${p.configured ? p.model : 'off'}`).join(', ')}`);
     void verifyMailOnStartup();
