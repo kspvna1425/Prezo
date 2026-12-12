@@ -27,7 +27,7 @@ Admins sign in separately at `/Pilot_Slide@SuperAdmin.ai` and manage **users, pl
 
 ## 1. Install (Windows)
 
-Node.js **20 or newer** (<https://nodejs.org>, LTS installer). Open PowerShell in the `slidegenie` folder:
+Node.js **22.19 or newer** (<https://nodejs.org>, LTS installer). Open PowerShell in the `slidegenie` folder:
 
 ```powershell
 npm install

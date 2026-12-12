@@ -10,6 +10,8 @@ services:
     startCommand: npm start -w @slidegenie/server
     healthCheckPath: /api/health
     envVars:
+      - key: NODE_VERSION     # jsdom -> undici 8 needs Node >= 22.19
+        value: "22"
       - key: NODE_ENV
         value: production
       - key: SERVE_CLIENT
