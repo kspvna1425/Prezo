@@ -1,0 +1,57 @@
+# Render Blueprint (optional): New → Blueprint → pick this repo.
+# Creates the API service. The database is MongoDB Atlas (free tier): paste its connection string as MONGODB_URI.
+
+services:
+  - type: web
+    name: slidepilot-api
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build -w @slidegenie/server
+    startCommand: npm start -w @slidegenie/server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERVE_CLIENT
+        value: "false"
+      - key: MONGODB_URI       # MongoDB Atlas connection string
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENCRYPTION_KEY    # MUST be the same value as in your local backend/.env (emails + API keys are encrypted with it)
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD_HASH   # bcrypt hash from `npm run hash-password` (no plain password on Render)
+        sync: false
+      - key: CONTACT_ADMIN_EMAIL
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: PUBLIC_APP_URL
+        sync: false
+      # Optional initial AI keys (afterwards managed in Admin → AI Providers)
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: UNSPLASH_ACCESS_KEY
+        sync: false
+      # Brevo SMTP (Contact Us + sign-up email notifications)
+      - key: SMTP_HOST
+        value: smtp-relay.brevo.com
+      - key: SMTP_PORT         # Render's free plan blocks port 587; Brevo also listens on 2525
+        value: "2525"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      # Website chatbot (Groq)
+      - key: CHATBOT_API_KEY
+        sync: false
+      - key: CHATBOT_MODEL
+        value: openai/gpt-oss-20b

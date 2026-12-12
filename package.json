@@ -1,0 +1,28 @@
+{
+  "name": "slidegenie",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "backend/shared",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c blue,magenta \"npm run dev -w @slidegenie/server\" \"npm run dev -w @slidegenie/client\"",
+    "build": "npm run build -w @slidegenie/server && npm run build -w @slidegenie/client",
+    "start": "npm run start -w @slidegenie/server",
+    "seed": "npm run seed -w @slidegenie/server",
+    "typecheck": "npm run typecheck -w @slidegenie/server && npm run typecheck -w @slidegenie/client",
+    "create-admin": "npm run create-admin -w @slidegenie/server --",
+    "hash-password": "npm run hash-password -w @slidegenie/server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  },
+  "dependencies": {
+    "zod": "3.25.76"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

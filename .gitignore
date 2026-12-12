@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+*.local
+backend/data/db/
+backend/data/my_profile.json
+*.log
+.DS_Store
+backend/data/pgdata/
+backend/data/mongodb/
